@@ -1,0 +1,16 @@
+{
+  "ContractName": "Proxy",
+  "CompilerVersion": "v0.5.14+commit.1f1aaa4",
+  "CompilerType": "solc",
+  "OptimizationUsed": "0",
+  "Runs": "200",
+  "ConstructorArguments": "",
+  "EVMVersion": "Default",
+  "Library": "",
+  "ContractFileName": "",
+  "LicenseType": "MIT",
+  "Proxy": "1",
+  "Implementation": "0x34cfac646f301356faa8b21e94227e3583fe3f5f",
+  "SwarmSource": "bzzr://d8a00dc4fe6bf675a9d7416fc2d00bb3433362aa8186b750f76c4027269667ff",
+  "SimilarMatch": "0x655a9e6b044d6b62f393f9990ec3ea877e966e18"
+}

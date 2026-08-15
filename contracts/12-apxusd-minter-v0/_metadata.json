@@ -1,0 +1,16 @@
+{
+  "ContractName": "MinterV0",
+  "CompilerVersion": "v0.8.30+commit.73712a01",
+  "CompilerType": "solc-j",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "ConstructorArguments": "000000000000000000000000e167330e2eac88666de253e9607c6d9ae0ca282400000000000000000000000098a878b1cd98131b271883b390f68d2c90674665000000000000000000000000000000000000000000084595161401484a000000000000000000000000000000000000000000000000084595161401484a0000000000000000000000000000000000000000000000000000000000000000015180",
+  "EVMVersion": "prague",
+  "Library": "",
+  "ContractFileName": "src/MinterV0.sol",
+  "LicenseType": "",
+  "Proxy": "0",
+  "Implementation": "",
+  "SwarmSource": "",
+  "SimilarMatch": ""
+}

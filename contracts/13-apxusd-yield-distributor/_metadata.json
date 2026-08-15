@@ -1,0 +1,16 @@
+{
+  "ContractName": "YieldDistributor",
+  "CompilerVersion": "v0.8.30+commit.73712a01",
+  "CompilerType": "solc-j",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "ConstructorArguments": "00000000000000000000000098a878b1cd98131b271883b390f68d2c90674665000000000000000000000000e167330e2eac88666de253e9607c6d9ae0ca28240000000000000000000000000d62b4cc02b4b51ed19ddf41d7a7979cf394c99f0000000000000000000000000442cc5bbfbc4b7dc3a14f9766c21c82b45f0024",
+  "EVMVersion": "prague",
+  "Library": "",
+  "ContractFileName": "src/YieldDistributor.sol",
+  "LicenseType": "",
+  "Proxy": "0",
+  "Implementation": "",
+  "SwarmSource": "",
+  "SimilarMatch": ""
+}

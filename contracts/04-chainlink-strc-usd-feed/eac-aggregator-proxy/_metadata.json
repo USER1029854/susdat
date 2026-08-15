@@ -1,0 +1,16 @@
+{
+  "ContractName": "EACAggregatorProxy",
+  "CompilerVersion": "v0.6.6+commit.6c089d02",
+  "CompilerType": "solc",
+  "OptimizationUsed": "1",
+  "Runs": "1000000",
+  "ConstructorArguments": "",
+  "EVMVersion": "Default",
+  "Library": "",
+  "ContractFileName": "",
+  "LicenseType": "MIT",
+  "Proxy": "0",
+  "Implementation": "",
+  "SwarmSource": "",
+  "SimilarMatch": "0x231e764B44b2C1b7Ca171fa8021A24ed520Cde10"
+}

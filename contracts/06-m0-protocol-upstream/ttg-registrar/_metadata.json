@@ -1,0 +1,16 @@
+{
+  "ContractName": "Registrar",
+  "CompilerVersion": "v0.8.23+commit.f704f362",
+  "CompilerType": "solc-j",
+  "OptimizationUsed": "1",
+  "Runs": "999999",
+  "ConstructorArguments": "000000000000000000000000a0dafaeea4a1d44534e1b9227e19cae6358b80fe",
+  "EVMVersion": "shanghai",
+  "Library": "",
+  "ContractFileName": "lib/ttg/src/Registrar.sol",
+  "LicenseType": "",
+  "Proxy": "0",
+  "Implementation": "",
+  "SwarmSource": "",
+  "SimilarMatch": ""
+}

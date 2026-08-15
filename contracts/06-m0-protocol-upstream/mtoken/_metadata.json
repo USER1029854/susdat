@@ -1,0 +1,16 @@
+{
+  "ContractName": "MToken",
+  "CompilerVersion": "v0.8.23+commit.f704f362",
+  "CompilerType": "solc-j",
+  "OptimizationUsed": "1",
+  "Runs": "999999",
+  "ConstructorArguments": "000000000000000000000000119fbeedd4f4f4298fb59b720d5654442b81ae2c000000000000000000000000f7f9638cb444d65e5a40bf5ff98ebe4ff319f04e",
+  "EVMVersion": "shanghai",
+  "Library": "",
+  "ContractFileName": "lib/protocol/src/MToken.sol",
+  "LicenseType": "",
+  "Proxy": "0",
+  "Implementation": "",
+  "SwarmSource": "",
+  "SimilarMatch": ""
+}

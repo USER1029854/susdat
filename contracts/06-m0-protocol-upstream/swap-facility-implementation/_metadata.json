@@ -1,0 +1,16 @@
+{
+  "ContractName": "SwapFacility",
+  "CompilerVersion": "v0.8.26+commit.8a97fa7a",
+  "CompilerType": "solc-j",
+  "OptimizationUsed": "1",
+  "Runs": "19999",
+  "ConstructorArguments": "000000000000000000000000866a2bf4e572cbcf37d5071a7a58503bfb36be1b000000000000000000000000119fbeedd4f4f4298fb59b720d5654442b81ae2c",
+  "EVMVersion": "cancun",
+  "Library": "",
+  "ContractFileName": "src/swap/SwapFacility.sol",
+  "LicenseType": "",
+  "Proxy": "0",
+  "Implementation": "",
+  "SwarmSource": "",
+  "SimilarMatch": ""
+}

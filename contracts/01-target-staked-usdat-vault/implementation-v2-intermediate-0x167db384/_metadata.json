@@ -1,0 +1,16 @@
+{
+  "ContractName": "StakedUSDat",
+  "CompilerVersion": "v0.8.30+commit.73712a01",
+  "CompilerType": "solc-j",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "ConstructorArguments": "0000000000000000000000005f7ecd0d045c393da6cb6c933c671ac305a871bf0000000000000000000000004bc9fec04f0f95e9b42a3ef18f3c96fb57923d2e",
+  "EVMVersion": "prague",
+  "Library": "",
+  "ContractFileName": "src/StakedUSDat.sol",
+  "LicenseType": "",
+  "Proxy": "0",
+  "Implementation": "",
+  "SwarmSource": "",
+  "SimilarMatch": ""
+}

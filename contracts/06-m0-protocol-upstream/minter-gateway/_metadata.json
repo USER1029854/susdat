@@ -1,0 +1,16 @@
+{
+  "ContractName": "MinterGateway",
+  "CompilerVersion": "v0.8.23+commit.f704f362",
+  "CompilerType": "solc-j",
+  "OptimizationUsed": "1",
+  "Runs": "999999",
+  "ConstructorArguments": "000000000000000000000000119fbeedd4f4f4298fb59b720d5654442b81ae2c000000000000000000000000866a2bf4e572cbcf37d5071a7a58503bfb36be1b",
+  "EVMVersion": "shanghai",
+  "Library": "",
+  "ContractFileName": "lib/protocol/src/MinterGateway.sol",
+  "LicenseType": "",
+  "Proxy": "0",
+  "Implementation": "",
+  "SwarmSource": "",
+  "SimilarMatch": ""
+}

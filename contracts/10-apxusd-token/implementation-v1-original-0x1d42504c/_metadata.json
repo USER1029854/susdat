@@ -1,0 +1,16 @@
+{
+  "ContractName": "ApxUSD",
+  "CompilerVersion": "v0.8.30+commit.73712a01",
+  "CompilerType": "solc-j",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "ConstructorArguments": "",
+  "EVMVersion": "prague",
+  "Library": "",
+  "ContractFileName": "src/ApxUSD.sol",
+  "LicenseType": "",
+  "Proxy": "0",
+  "Implementation": "",
+  "SwarmSource": "",
+  "SimilarMatch": ""
+}

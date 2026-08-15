@@ -1,0 +1,16 @@
+{
+  "ContractName": "SaturnTimelock",
+  "CompilerVersion": "v0.8.26+commit.8a97fa7a",
+  "CompilerType": "solc-j",
+  "OptimizationUsed": "1",
+  "Runs": "750",
+  "ConstructorArguments": "",
+  "EVMVersion": "cancun",
+  "Library": "",
+  "ContractFileName": "contracts/common/SaturnTimelock.sol",
+  "LicenseType": "",
+  "Proxy": "0",
+  "Implementation": "",
+  "SwarmSource": "",
+  "SimilarMatch": "0xfd5782e3bff366601da3973ae30c583de4f08a67"
+}

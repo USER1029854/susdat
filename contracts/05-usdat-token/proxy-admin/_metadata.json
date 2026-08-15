@@ -1,0 +1,16 @@
+{
+  "ContractName": "ProxyAdmin",
+  "CompilerVersion": "v0.8.26+commit.8a97fa7a",
+  "CompilerType": "solc-j",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "ConstructorArguments": "000000000000000000000000610182581c93687ca03f4a8e7f124f8cec616820",
+  "EVMVersion": "cancun",
+  "Library": "",
+  "ContractFileName": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/transparent/ProxyAdmin.sol",
+  "LicenseType": "",
+  "Proxy": "0",
+  "Implementation": "",
+  "SwarmSource": "",
+  "SimilarMatch": ""
+}

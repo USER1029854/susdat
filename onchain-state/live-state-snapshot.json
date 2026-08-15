@@ -1,0 +1,231 @@
+{
+  "_meta": {
+    "chain": "Ethereum mainnet (chainid=1)",
+    "captured_via": "Etherscan V2 API (getsourcecode, getcontractcreation, proxy.eth_call, proxy.eth_getStorageAt, logs.getLogs) - see scripts/etherscan_helpers.py",
+    "captured_at_block_approx": "latest as of 2026-08-15 (queries used tag=latest; block numbers cited below are the actual event/read blocks)",
+    "note": "All addresses, role holders, and config values below were read directly from chain state or from RoleGranted/RoleRevoked/Upgraded event logs replayed from each contract's deployment block to latest, then cross-checked with a live hasRole()/eth_call() where noted. Nothing here is inferred from source code alone."
+  },
+
+  "target": {
+    "name": "StakedUSDat (sUSDat)",
+    "proxy": "0xD166337499E176bbC38a1FBd113Ab144e5bd2Df7",
+    "proxy_type": "EIP-1967 UUPS (OpenZeppelin ERC1967Proxy)",
+    "proxy_deployed_block": 24629457,
+    "live_implementation_slot_read": "0x2005e0ca201a37694125ff267ae57872bea0a0ce",
+    "implementation_history": [
+      {"block": 24629457, "implementation": "0x2e8e482eb836cdf58b94ad5c3c5fe18088287a00", "note": "genesis implementation, live at deploy"},
+      {"block": 24742253, "implementation": "0x167db384014444cbd3b59c9132c1abf0ef59ac6e", "note": "1st upgrade"},
+      {"block": 24778165, "implementation": "0x2005e0ca201a37694125ff267ae57872bea0a0ce", "note": "2nd upgrade, CURRENT, deployed 2 blocks earlier at 24778163"}
+    ],
+    "asset_underlying": "0x23238f20b894f29041f48d88ee91131c395aaa71 (USDat, confirmed via live asset() call)",
+    "immutables_current_impl": {
+      "STRC_ORACLE": "0x5f7ecd0d045c393da6cb6c933c671ac305a871bf (confirmed via live getStrcOracle() call)",
+      "WITHDRAWAL_QUEUE": "0x4bc9fec04f0f95e9b42a3ef18f3c96fb57923d2e (confirmed via live getWithdrawalQueue() call)"
+    },
+    "roles": {
+      "DEFAULT_ADMIN_ROLE": {
+        "value": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "current_holder": "0xfd5782e3bff366601da3973ae30c583de4f08a67 (SaturnTimelock #1, contract)",
+        "gates": ["upgradeToAndCall (_authorizeUpgrade)", "redistributeLockedAmount", "rescueTokens", "setVestingPeriod", "setDepositFee", "setFeeRecipient", "setTolerance", "setMaxRewardsBps", "unpause"],
+        "history": "granted to 0x610182581c93687ca03f4a8e7f124f8cec61682 at deploy (blk 24629457); granted to SaturnTimelock #1 at blk 25233263; revoked from 0x610182... at blk 25283632. Net holder verified live via hasRole()=true for Timelock, false for old EOA."
+      },
+      "PROCESSOR_ROLE": {
+        "value": "0xe61decff6e4a5c6b5a3d3cbd28f882e595173563b49353ce5f31dba2de7f05ee",
+        "current_holder": "0x09d6e34ce24d54890ff0bc6a090b5f880f8c729f (EOA, NOT timelocked)",
+        "gates": ["convertFromUsdat (pulls up to 100% of usdatBalance directly to msg.sender, bounded only by oracle-price tolerance check, no timelock delay)", "convertFromStrc", "transferInRewards"],
+        "history": "granted to deployer 0x8cba689b49f15e0a3c8770496df8e88952d6851d at deploy; revoked at blk 24792545; granted to 0x09d6e34c... at blk 24786279 (still current). Live hasRole() verified true.",
+        "risk_note_factual": "This role can call convertFromUsdat(usdatAmount, strcAmount, strcPurchasePrice) with usdatAmount up to the full live usdatBalance, sending real USDat directly to msg.sender. The only on-chain check is that strcPurchasePrice is within toleranceBps (live value 2000 = 20%, admin-settable up to 10000 = 100%) of the StrcPriceOracle's live price. strcBalance is a plain uint256 counter with no on-chain token or custody check backing it. No timelock gates this role."
+      },
+      "COMPLIANCE_ROLE": {
+        "value": "0x442a94f1a1fac79af32856af2a64f63648cfa2ef3b98610a5bb7cbec4cee6985",
+        "current_holder": "0x10d59f776db12b4b271b2609cb8b7ddd0a82703b (EOA, NOT timelocked)",
+        "gates": ["addToBlacklist", "removeFromBlacklist", "pause"],
+        "history": "granted to deployer at deploy; revoked at blk 24792544; granted to 0x10d59f77... at blk 24786285 (still current). Live hasRole() verified true."
+      }
+    },
+    "live_config_read_2026-08-15": {
+      "depositFeeBps": 0,
+      "toleranceBps": 2000,
+      "maxRewardsBps": 250,
+      "vestingPeriod_seconds": 259200,
+      "vestingAmount": 882000000,
+      "lastDistributionTimestamp": 1786741211,
+      "usdatBalance": 1497367693670,
+      "strcBalance": 816824052059,
+      "totalAssets": 78854788904769,
+      "totalSupply": 80704346945313852442335308,
+      "paused": false,
+      "feeRecipient": "0x3dc0aa75a6fd01c3dcf9f6fdaf08308b6489f5b5",
+      "getUnvestedAmount": 602250834,
+      "note_decimals": "usdatBalance/strcBalance/totalAssets are 6-decimal USD-scale internal accounting units per source; totalSupply (share token) is 18-decimal (24 decimals offset per ERC4626 _decimalsOffset=12 over 6-decimal asset)."
+    },
+    "empirical_unprivileged_caller_simulation": {
+      "method": "eth_call with from=0x1234567890abcdef1234567890abcdef12345678 (arbitrary address holding no role, never seen on this contract)",
+      "results": [
+        {"function": "convertFromUsdat(uint256,uint256,uint256)", "reverted": true, "error": "AccessControlUnauthorizedAccount(address,bytes32) [selector 0xe2517d3f, confirmed via keccak256]"},
+        {"function": "rescueTokens(address,uint256,address)", "reverted": true, "error": "AccessControlUnauthorizedAccount(address,bytes32)"},
+        {"function": "upgradeToAndCall(address,bytes)", "reverted": true, "error": "AccessControlUnauthorizedAccount(address,bytes32)"},
+        {"function": "redistributeLockedAmount(address)", "reverted": true, "error": "AccessControlUnauthorizedAccount(address,bytes32)"},
+        {"function": "deposit(uint256,address)", "reverted": true, "error": "NOT an access-control error (raw selector 0x192b9e4e) - reverts for an ordinary balance/allowance-shaped reason, confirming the ordinary user path is not access-gated, only the privileged functions are"}
+      ]
+    }
+  },
+
+  "withdrawal_queue": {
+    "name": "WithdrawalQueueERC721",
+    "proxy": "0x4bc9fec04f0f95e9b42a3ef18f3c96fb57923d2e",
+    "proxy_deployed_block": 24629457,
+    "implementation_history": [
+      {"block": 24629457, "implementation": "0xe7ae41677085ef1472e9c7b947868924695d857e", "note": "genesis"},
+      {"block": 24742311, "implementation": "0x256fa0ba1b6dfb50ee883955c5a99d3c1b017fd5", "note": "CURRENT"}
+    ],
+    "immutables": {
+      "USDAT": "0x23238f20b894f29041f48d88ee91131c395aaa71 (confirmed live, matches USDat proxy)",
+      "STAKED_USDAT": "0xd166337499e176bbc38a1fbd113ab144e5bd2df7 (confirmed live, matches target proxy)"
+    },
+    "roles": {
+      "DEFAULT_ADMIN_ROLE": {"current_holder": "0xfd5782e3bff366601da3973ae30c583de4f08a67 (SaturnTimelock #1)", "gates": ["upgradeToAndCall", "unpause"]},
+      "STAKED_USDAT_ROLE": {"current_holder": "0xd166337499e176bbc38a1fbd113ab144e5bd2df7 (the target proxy itself - correct, not a lookalike)", "gates": ["addRequest", "claimAllFor", "claimBatchFor"]},
+      "PROCESSOR_ROLE": {"current_holder": "0x09d6e34ce24d54890ff0bc6a090b5f880f8c729f (same EOA as StakedUSDat's PROCESSOR_ROLE)", "gates": ["lockRequests", "unlockRequests", "processRequests"]},
+      "COMPLIANCE_ROLE": {"current_holder": "0x10d59f776db12b4b271b2609cb8b7ddd0a82703b (same EOA as StakedUSDat's COMPLIANCE_ROLE)", "gates": ["pause", "seizeRequests (transfers pending/in-progress NFTs from blacklisted users)", "seizeBlacklistedFunds (burns NFT + sends processed USDat to arbitrary address for blacklisted users)"]}
+    },
+    "history_note": "Same role-rotation pattern as the target: original deployer held PROCESSOR_ROLE+COMPLIANCE_ROLE briefly at genesis, replaced at blk 24786282/24786283 by the same operational EOAs used on StakedUSDat; deployer's grants revoked blk 24792541/24792560."
+  },
+
+  "strc_price_oracle": {
+    "name": "StrcPriceOracle",
+    "address": "0x5f7ecd0d045c393da6cb6c933c671ac305a871bf",
+    "is_proxy": false,
+    "deployed_block": 24629455,
+    "roles": {
+      "DEFAULT_ADMIN_ROLE": {"current_holder": "0xfd5782e3bff366601da3973ae30c583de4f08a67 (SaturnTimelock #1)", "gates": ["updateOracle", "setMaxPriceStaleness", "setPriceBounds"]}
+    },
+    "underlying_chainlink_feed": "0xf4d2076277fff631efc4385ab36b1f7734218d23 (EACAggregatorProxy, verified, description()=\"STRC / USD\", decimals=8)",
+    "underlying_aggregator": "0x725609ae7d540a7985d7fd189e155db9d72c1d44 (returned by feed.aggregator())",
+    "feed_owner": "0x21f73d42eb58ba49ddb685dc29d3bf5c0f0373ca (contract, 340 bytes, verified as generic 'Proxy' - can repoint the feed's aggregator; NOT independently confirmed to be Chainlink's official controller vs a project-controlled address - see UNRESOLVED)",
+    "live_price_read": {"roundId_raw": 18446744073709557410, "answer": 9477500000, "answer_human": "94.775 (8 decimals)", "updatedAt_unix": 1786815947},
+    "live_config": {"maxPriceStaleness_seconds": "26 hours (default, MAX_STALENESS=36h)", "minPrice": "20e8 ($20)", "maxPrice": "150e8 ($150)"}
+  },
+
+  "usdat_token": {
+    "name": "USDat",
+    "proxy": "0x23238f20b894f29041f48d88ee91131c395aaa71",
+    "proxy_type": "EIP-1967 TransparentUpgradeableProxy (OpenZeppelin)",
+    "proxy_deployed_block": 24629431,
+    "implementation": "0x17cac25c6d6bbcb592837fea083a5c8eb4d1e52e (single implementation since genesis - no Upgraded events beyond the initial one)",
+    "proxy_admin": {
+      "address": "0xcf1072da5f0d127aef99136489bad08bfa3d1a7d",
+      "owner_live_read": "0xfd5782e3bff366601da3973ae30c583de4f08a67 (SaturnTimelock #1 - same entity that holds DEFAULT_ADMIN_ROLE everywhere else in the Saturn stack)"
+    },
+    "architecture": "M0 Labs 'm-extensions' JMIExtension (Just-Mint-It backing model) stacked on MYieldToOne + Freezable + Pausable, plus Saturn's own Whitelist + ForcedTransferable additions. Full source of every layer is vendored in the verified bundle and reproduced under contracts/05-usdat-token/implementation/lib/m-extensions/.",
+    "mToken": "0x866a2bf4e572cbcf37d5071a7a58503bfb36be1b (M0 protocol's canonical M token, confirmed via live mToken() call)",
+    "swapFacility": "0xb6807116b3b1b321a390594e31ecd6e0076f6278 (confirmed via live swapFacility() call; sole caller of wrap()/unwrap()/replaceAssetWithM())",
+    "isWhitelistEnabled_live": true,
+    "roles": {
+      "DEFAULT_ADMIN_ROLE": {"current_holder": "0xfd5782e3bff366601da3973ae30c583de4f08a67 (SaturnTimelock #1)", "gates": ["indirectly: nothing directly, but see ProxyAdmin.owner above - same entity"]},
+      "YIELD_RECIPIENT_MANAGER_ROLE": {"current_holder": "0x09d6e34ce24d54890ff0bc6a090b5f880f8c729f (EOA)", "gates": ["setYieldRecipient - redirects ALL accrued M yield to any address"]},
+      "FREEZE_MANAGER_ROLE": {"current_holder": "0x10d59f776db12b4b271b2609cb8b7ddd0a82703b (EOA)", "gates": ["freeze", "freezeAccounts", "unfreeze", "unfreezeAccounts - can freeze any account, including the WithdrawalQueue or StakedUSDat vault itself"]},
+      "PAUSER_ROLE": {"current_holder": "0x10d59f776db12b4b271b2609cb8b7ddd0a82703b (EOA)", "gates": ["pause", "unpause"]},
+      "ASSET_CAP_MANAGER_ROLE": {"current_holder": "0x7d343d17896d2cd87a49b4fb8872298a883f78f7 (SaturnTimelock #2, contract)", "gates": ["setAssetCap - can allow an arbitrary ERC20 to mint USDat 1:1 up to a cap"], "history": "granted to 0x09d6e34c... at deploy; revoked blk 24867634; granted to 0xa18f34a0... (EOA) blk 24867654; revoked blk 25206251; granted to SaturnTimelock #2 blk 25206204 (still current)"},
+      "FORCED_TRANSFER_MANAGER_ROLE": {"current_holder": "0x10d59f776db12b4b271b2609cb8b7ddd0a82703b (EOA)", "gates": ["forceTransfer, forceTransfers - claws back funds from ANY frozen account to any recipient, no amount cap"]},
+      "WHITELIST_MANAGER_ROLE": {"current_holder": "0x10d59f776db12b4b271b2609cb8b7ddd0a82703b (EOA)", "gates": ["enableWhitelist", "disableWhitelist", "whitelist", "removeFromWhitelist"]}
+    },
+    "note": "None of USDat's own roles except ASSET_CAP_MANAGER_ROLE (and the ProxyAdmin owner) are behind a timelock. FREEZE_MANAGER_ROLE + FORCED_TRANSFER_MANAGER_ROLE + PAUSER_ROLE + YIELD_RECIPIENT_MANAGER_ROLE + WHITELIST_MANAGER_ROLE are all instant-acting EOA keys."
+  },
+
+  "m0_protocol_upstream": {
+    "note": "Canonical, external, pre-existing M0 Labs protocol infrastructure that USDat wraps. Not controlled by Saturn. Verified source pulled for each; deep internal M0 governance (TTG token-holder votes, minter/validator whitelisting) is treated as out-of-scope canonical upstream infrastructure - flagged in UNRESOLVED.md rather than re-derived here.",
+    "mtoken": {"address": "0x866a2bf4e572cbcf37d5071a7a58503bfb36be1b", "deployed_block": 19818438, "ttgRegistrar": "0x119fbeedd4f4f4298fb59b720d5654442b81ae2c", "minterGateway": "0xf7f9638cb444d65e5a40bf5ff98ebe4ff319f04e"},
+    "swap_facility": {"proxy": "0xb6807116b3b1b321a390594e31ecd6e0076f6278", "proxy_type": "TransparentUpgradeableProxy", "implementation": "0x45bf08d042a8958f01f8e8319b791e4584550da8", "proxy_deployed_block": 23072296}
+  },
+
+  "governance": {
+    "saturn_timelock_primary": {
+      "address": "0xfd5782e3bff366601da3973ae30c583de4f08a67",
+      "contract_name": "SaturnTimelock (thin wrapper over OpenZeppelin TimelockController)",
+      "deployed_block": 25197299,
+      "minDelay_seconds": 432000,
+      "minDelay_human": "5 days",
+      "self_administered": "true - DEFAULT_ADMIN_ROLE (this OZ version uses DEFAULT_ADMIN_ROLE, not a separate TIMELOCK_ADMIN_ROLE constant - confirmed by reading the vendored TimelockController.sol source and by a live eth_call to a hypothetical TIMELOCK_ADMIN_ROLE() getter reverting) granted only to itself; constructor's external-admin param was address(0)",
+      "PROPOSER_ROLE": ["0x610182581c93687ca03f4a8e7f124f8cec61682 (EOA - sole proposer)"],
+      "CANCELLER_ROLE": ["0x610182581c93687ca03f4a8e7f124f8cec61682 (EOA - same address, sole canceller)"],
+      "EXECUTOR_ROLE": ["0x0000000000000000000000000000000000000000 (open role - ANY address may execute a scheduled, matured operation)"],
+      "controls": ["StakedUSDat DEFAULT_ADMIN_ROLE", "WithdrawalQueue DEFAULT_ADMIN_ROLE", "StrcPriceOracle DEFAULT_ADMIN_ROLE", "USDat DEFAULT_ADMIN_ROLE (nominal only - no functions gated directly on it)", "USDat's ProxyAdmin.owner() (full upgrade authority over USDat's implementation)"],
+      "practical_summary": "A single EOA private key (0x610182...61682) can PROPOSE and CANCEL any admin action across the entire Saturn stack (upgrades, rescues, redistribution, tolerance/fee changes). Once proposed, anyone can execute it after a mandatory 5-day public delay. There is no second signer and no multisig at this layer - the delay is the only check on this key."
+    },
+    "saturn_timelock_assetcap": {
+      "address": "0x7d343d17896d2cd87a49b4fb8872298a883f78f7",
+      "contract_name": "SaturnTimelock (second, separate instance)",
+      "deployed_block": 25204735,
+      "minDelay_seconds": 432000,
+      "self_administered": true,
+      "PROPOSER_ROLE": ["0xa18f34a03788cfc566ce5ccb21b2715f072da3ad (EOA - sole proposer, DIFFERENT key from the primary timelock's proposer)"],
+      "CANCELLER_ROLE": ["0xa18f34a03788cfc566ce5ccb21b2715f072da3ad"],
+      "EXECUTOR_ROLE": ["0x0000000000000000000000000000000000000000 (open)"],
+      "controls": ["USDat ASSET_CAP_MANAGER_ROLE only"],
+      "practical_summary": "A second, independent single-EOA-controlled 5-day timelock, gating only the ability to whitelist new collateral assets (with caps) for USDat minting."
+    }
+  },
+
+  "market_uniswap_v4_pool": {
+    "pool_manager": "0x000000000004444c5dc75CB358380D2e3dE08A90 (canonical Uniswap V4 singleton PoolManager, verified)",
+    "pool_id": "0xb3511fc5f98c6d924e80ff4ef400baba00aacb9fb019eafc99ed8450275bc0d7",
+    "initialize_event_block": 25628627,
+    "currency0_apxUSD": "0x98a878b1cd98131b271883b390f68d2c90674665",
+    "currency1_sUSDat": "0xd166337499e176bbc38a1fbd113ab144e5bd2df7 (confirmed = the target proxy itself)",
+    "fee": 1900,
+    "fee_human": "0.19%",
+    "tickSpacing": 1,
+    "hooks": "0x0000000000000000000000000000000000000000 (NO HOOKS - confirmed from the Initialize event's hooks field being the zero address; eliminates hook-contract risk for this specific pool)",
+    "sqrtPriceX96_at_init": 77947275099387771454724090928,
+    "tick_at_init": -326,
+    "note": "Reserve/liquidity figures beyond pool identity were not independently recomputed from V4's singleton-accounting storage (would require StateLibrary-style raw slot reads across the tick range); the discovery step's liquidity figures ($109,327 real quote-side / $379,578 headline) were taken as given and are not independently re-verified in this repo - see UNRESOLVED.md."
+  },
+
+  "apxusd_token": {
+    "name": "ApxUSD",
+    "description_from_source": "\"A stablecoin backed by off-chain preferred shares with dividend yields\" (per contract NatSpec - backing is an off-chain claim, not on-chain verifiable)",
+    "proxy": "0x98a878b1cd98131b271883b390f68d2c90674665",
+    "proxy_type": "EIP-1967 UUPS (ERC1967Proxy)",
+    "proxy_deployed_block": 24481772,
+    "implementation_history": [
+      {"block": 24481772, "implementation": "0x1d42504c026f8f4f6809308e736646e4437f1fc0", "note": "genesis"},
+      {"block": 24770474, "implementation": "0xdd71fd677fde2ed2579a3c45204f41a11016ccb4", "note": "CURRENT"}
+    ],
+    "live_state_2026-08-15": {"totalSupply": 312073514.8228564, "supplyCap": 750000000.0, "isWhitelistEnabled_equivalent": "n/a (uses AccessManager + DenyList model, not a whitelist)"},
+    "authority_model": "OpenZeppelin AccessManager (role-ID based, distinct from AccessControl used elsewhere in this repo)",
+    "access_manager": {
+      "address": "0xe167330e2eac88666de253e9607c6d9ae0ca2824",
+      "deployed_block": 24481039,
+      "roles_resolved_via_event_replay": {
+        "role_0_ADMIN": {"holder": "0xabdd8c8ee69e5f5180eb9352aeffc5ceead65e96 (Gnosis Safe, 4-of-6 threshold)", "gates": "setSupplyCap, pause, unpause, setDenyList, setCCIPAdmin, contract upgrade"},
+        "role_4_MINT": {"holder": "0x2c36e1adfaa80ee0324b04cc814f5207bb7ba76e (MinterV0 contract)", "gates": "mint(address,uint256,uint256)"},
+        "role_6": {"holder": "0xdbca79adc13a0fa6f921d5cf5b3fae2b8a739c2a (YieldDistributor contract)", "gates": "not individually resolved beyond role membership - see UNRESOLVED"},
+        "role_1": {"holder": "0x2c36e1adfaa80ee0324b04cc814f5207bb7ba76e (same MinterV0 contract, second role)", "gates": "not individually resolved beyond role membership"},
+        "roles_21_22_23_24_25": {"holder": "0xf9862efc1704ac05e687f66e5cd8c130e5663ce2 (Gnosis Safe, 3-of-6 threshold, also the CCIP admin)", "gates": "CCIP token-pool administration (Chainlink cross-chain), not individually enumerated"},
+        "role_31": {"holders": ["0xb51f89dea7df709cebb4809b40c6431361e61d0d", "0x0442cc5bbfbc4b7dc3a14f9766c21c82b45f0024", "0xf9862efc1704ac05e687f66e5cd8c130e5663ce2", "0xd66a0fc924fab7476d35afe5941856ef76ba0839", "0xb98cd8c868cf00cea934977dbe4ac090e808fb87", "0x5db416bcfc1a8b5b921f55c1e078d1f39194e99f", "0xcfcf3c9ed3d97db54c99bdd197e59952a0973f6e"], "gates": "not individually resolved - shared by 6 EOAs + 1 Safe, likely an operational/guardian role"},
+        "roles_41_42": {"note": "recently granted (blocks 25635124, 25705511) to single EOAs each, purpose not individually resolved"}
+      }
+    },
+    "minter_v0": {
+      "address": "0x2c36e1adfaa80ee0324b04cc814f5207bb7ba76e",
+      "mechanism": "EIP-712 signed mint orders (requestMint/executeMint/validateOrder) plus a live rate limit, rather than a raw unconditional mint",
+      "live_state": {"paused": false, "maxMintAmount_and_rateLimitAvailable_raw_hex": "0x295be96e64066972000000", "authority": "0xe167330e2eac88666de253e9607c6d9ae0ca2824 (same AccessManager)"}
+    },
+    "deny_list": "0x2c271ddf484ac0386d216eb7eb9ff02d4dc0f6aa (AddressList contract, verified)",
+    "ccip_admin": "0xf9862efc1704ac05e687f66e5cd8c130e5663ce2 (Gnosis Safe 3-of-6, per source comment 'has no other special powers')",
+    "governance_safes": {
+      "admin_safe_4of6": {"address": "0xabdd8c8ee69e5f5180eb9352aeffc5ceead65e96", "threshold": 4, "owners": ["0xb51f89dea7df709cebb4809b40c6431361e61d0d", "0xd6bb3f9718d4f30ed2851c713275def7529d1411", "0xcfcf3c9ed3d97db54c99bdd197e59952a0973f6e", "0xb98cd8c868cf00cea934977dbe4ac090e808fb87", "0x5db416bcfc1a8b5b921f55c1e078d1f39194e99f", "0xd66a0fc924fab7476d35afe5941856ef76ba0839"]},
+      "ccip_safe_3of6": {"address": "0xf9862efc1704ac05e687f66e5cd8c130e5663ce2", "threshold": 3, "owners": ["0xb51f89dea7df709cebb4809b40c6431361e61d0d", "0x5db416bcfc1a8b5b921f55c1e078d1f39194e99f", "0xd6bb3f9718d4f30ed2851c713275def7529d1411", "0xcfcf3c9ed3d97db54c99bdd197e59952a0973f6e", "0xb98cd8c868cf00cea934977dbe4ac090e808fb87", "0xd66a0fc924fab7476d35afe5941856ef76ba0839"]},
+      "note": "Both Safes are drawn from the same pool of 6 individual signer addresses - meaningful signer overlap between the two multisigs."
+    }
+  },
+
+  "deploy_factory": {
+    "address": "0x76334fcc0999f2beb2e0e10d793125594a97de81",
+    "role": "Used as msg.sender / factory context for the original genesis deployment transaction of the target proxy, WithdrawalQueue proxy and deploy-factory itself (all in tx 0xc4615dbc25d1aea6442f64e08b3308972817a17bc092b3368e3589589106102b)",
+    "bytecode": "0x363d3d37363d34f0",
+    "bytecode_meaning": "8-byte minimal CREATE forwarder (copies calldata as init code and CREATEs it) - a generic, widely-used deterministic-deployment helper, not project-specific logic. Fully understood directly from its 8-byte bytecode; no decompilation needed. Not a privileged role holder anywhere in this system.",
+    "deployed_by": "0xba5ed099633d3b313e4d5f7bdc1305d3c28ba5ed"
+  }
+}

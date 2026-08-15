@@ -1,0 +1,16 @@
+{
+  "ContractName": "TransparentUpgradeableProxy",
+  "CompilerVersion": "v0.8.26+commit.8a97fa7a",
+  "CompilerType": "solc-j",
+  "OptimizationUsed": "1",
+  "Runs": "999999",
+  "ConstructorArguments": "000000000000000000000000553dd44f1ef7f779bb94da88f54f3fbed480d6ef000000000000000000000000f2f1acbe0ba726fee8d75f3e32900526874740bb00000000000000000000000000000000000000000000000000000000000000600000000000000000000000000000000000000000000000000000000000000024c4d66de8000000000000000000000000f2f1acbe0ba726fee8d75f3e32900526874740bb00000000000000000000000000000000000000000000000000000000",
+  "EVMVersion": "cancun",
+  "Library": "",
+  "ContractFileName": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol",
+  "LicenseType": "",
+  "Proxy": "1",
+  "Implementation": "0x45bf08d042a8958f01f8e8319b791e4584550da8",
+  "SwarmSource": "",
+  "SimilarMatch": ""
+}

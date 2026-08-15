@@ -1,0 +1,16 @@
+{
+  "ContractName": "PoolManager",
+  "CompilerVersion": "v0.8.26+commit.8a97fa7a",
+  "CompilerType": "solc-j",
+  "OptimizationUsed": "1",
+  "Runs": "44444444",
+  "ConstructorArguments": "0000000000000000000000001a9c8182c09f50c8318d769245bea52c32be35bc",
+  "EVMVersion": "cancun",
+  "Library": "",
+  "ContractFileName": "src/PoolManager.sol",
+  "LicenseType": "",
+  "Proxy": "0",
+  "Implementation": "",
+  "SwarmSource": "",
+  "SimilarMatch": ""
+}

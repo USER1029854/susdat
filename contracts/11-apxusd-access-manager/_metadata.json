@@ -1,0 +1,16 @@
+{
+  "ContractName": "AccessManager",
+  "CompilerVersion": "v0.8.30+commit.73712a01",
+  "CompilerType": "solc-j",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "ConstructorArguments": "0000000000000000000000000442cc5bbfbc4b7dc3a14f9766c21c82b45f0024",
+  "EVMVersion": "prague",
+  "Library": "",
+  "ContractFileName": "dependencies/@openzeppelin-contracts-5.5.0/access/manager/AccessManager.sol",
+  "LicenseType": "",
+  "Proxy": "0",
+  "Implementation": "",
+  "SwarmSource": "",
+  "SimilarMatch": ""
+}

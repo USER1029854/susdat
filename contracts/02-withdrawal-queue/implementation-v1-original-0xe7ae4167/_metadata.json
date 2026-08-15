@@ -1,0 +1,16 @@
+{
+  "ContractName": "WithdrawalQueueERC721",
+  "CompilerVersion": "v0.8.30+commit.73712a01",
+  "CompilerType": "solc-j",
+  "OptimizationUsed": "1",
+  "Runs": "200",
+  "ConstructorArguments": "00000000000000000000000023238f20b894f29041f48d88ee91131c395aaa71000000000000000000000000d166337499e176bbc38a1fbd113ab144e5bd2df7",
+  "EVMVersion": "prague",
+  "Library": "",
+  "ContractFileName": "src/WithdrawalQueueERC721.sol",
+  "LicenseType": "",
+  "Proxy": "0",
+  "Implementation": "",
+  "SwarmSource": "",
+  "SimilarMatch": ""
+}
